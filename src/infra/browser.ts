@@ -8,6 +8,8 @@ puppeteerExtra.use(StealthPlugin());
 class BrowserSingleton {
   private static instance: BrowserSingleton;
   private browser: Browser | null = null;
+  // Shares one in-flight launch so concurrent callers do not each start a Chromium.
+  private pending: Promise<Browser> | null = null;
 
   private constructor() { }
 
@@ -19,10 +21,14 @@ class BrowserSingleton {
   }
 
   public async getBrowser(): Promise<Browser> {
-    if (!this.browser) {
-      this.browser = await puppeteerExtra.launch();
-    }
-    return this.browser;
+    if (this.browser) return this.browser;
+    this.pending ??= puppeteerExtra.launch()
+      .then(browser => {
+        this.browser = browser;
+        return browser;
+      })
+      .finally(() => { this.pending = null; });
+    return this.pending;
   }
 
   public async getNewPage(): Promise<Page> {

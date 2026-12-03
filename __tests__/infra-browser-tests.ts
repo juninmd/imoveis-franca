@@ -63,6 +63,23 @@ describe('BrowserSingleton', () => {
     expect(puppeteerExtra.launch).toHaveBeenCalledTimes(1);
   });
 
+  it('should launch only one browser when getBrowser is called concurrently', async () => {
+    // Warm-up runs many sites in parallel; each extra launch leaked a Chromium process.
+    const [first, second] = await Promise.all([
+      BrowserSingleton.getBrowser(),
+      BrowserSingleton.getBrowser(),
+    ]);
+    expect(puppeteerExtra.launch).toHaveBeenCalledTimes(1);
+    expect(first).toBe(second);
+  });
+
+  it('should retry the launch after a failed attempt', async () => {
+    (puppeteerExtra.launch as jest.Mock).mockRejectedValueOnce(new Error('spawn failed'));
+    await expect(BrowserSingleton.getBrowser()).rejects.toThrow('spawn failed');
+    await expect(BrowserSingleton.getBrowser()).resolves.toBe(mockBrowser);
+    expect(puppeteerExtra.launch).toHaveBeenCalledTimes(2);
+  });
+
   it('should create a new page with request interception', async () => {
     const page = await BrowserSingleton.getNewPage();
     expect(mockBrowser.newPage).toHaveBeenCalled();
