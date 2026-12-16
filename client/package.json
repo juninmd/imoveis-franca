@@ -45,7 +45,7 @@
     "tailwindcss": "^4.1.18",
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.46.4",
-    "vite": "^7.3.7",
+    "vite": "^7.3.8",
     "vitest": "^4.1.11"
   },
   "pnpm": {
@@ -68,7 +68,9 @@
       "rollup@2.79.2": ">=2.80.0 <3.0.0",
       "source-map-js@1.2.1": ">=1.2.2 <2.0.0",
       "brace-expansion@5.0.9": ">=5.0.11 <6.0.0",
-      "follow-redirects@1.16.0": ">=1.16.2 <2.0.0"
+      "follow-redirects@1.16.0": ">=1.16.2 <2.0.0",
+      "cross-spawn@7.0.6": ">=7.1.1 <8.0.0",
+      "serialize-javascript@6.0.2": ">=7.1.5 <8.0.0"
     }
   },
   "packageManager": "pnpm@10.34.5"
