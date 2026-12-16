@@ -20,7 +20,7 @@ export async function adapter(html: string): Promise<{ imoveis: Imoveis[], qtd: 
   const imoveis: Imoveis[] = [];
   const $ = cheerio.load(html);
 
-  let qtd = 0;
+  let qtd: number;
   const paginations = $('.pagination a').map((_i, el) => {
     const p = parseInt($(el).text());
     return isNaN(p) ? 0 : p;

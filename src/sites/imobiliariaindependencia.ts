@@ -147,7 +147,7 @@ export async function adapter(html: string): Promise<{ imoveis: Imoveis[], qtd: 
           site: 'imobiliariaindependencia.com.br',
           entrada: valor * 0.20,
         });
-    } catch (e) {
+    } catch {
         // Skip failed detail pages
     }
   }

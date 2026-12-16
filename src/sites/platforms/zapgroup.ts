@@ -7,7 +7,7 @@ const firstNumber = (text: string): number => {
   return match ? getFixValue(match[0]) : 0;
 };
 
-const cardText = (card: cheerio.Cheerio, key: string, label: string): string =>
+const cardText = (card: ReturnType<cheerio.CheerioAPI>, key: string, label: string): string =>
   card.find(`[data-cy="rp-cardProperty-${key}-txt"]`).text().replace(label, '');
 
 /** Parser dos cards `rp-property-cd` (grupo ZAP/OLX Brasil: ZAP Imoveis, VivaReal). */

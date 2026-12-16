@@ -44,14 +44,24 @@ export default defineConfig({
     }
   },
   build: {
-    rollupOptions: {
+    // Vite 8 (Rolldown) removeu o `manualChunks` em forma de objeto: os mesmos dois chunks
+    // agora saem de `codeSplitting.groups` (inclui as dependencias diretas de cada pacote).
+    rolldownOptions: {
       output: {
-        manualChunks: {
-          vendor: ['react', 'react-dom', 'framer-motion', 'react-virtuoso', '@tanstack/react-query'],
-          ui: ['lucide-react', 'clsx', 'tailwind-merge']
-        }
-      }
-    }
+        codeSplitting: {
+          groups: [
+            {
+              name: 'vendor',
+              test: /node_modules[\\/](react|react-dom|scheduler|framer-motion|motion-dom|motion-utils|react-virtuoso|@tanstack[\\/](react-query|query-core))[\\/]/,
+            },
+            {
+              name: 'ui',
+              test: /node_modules[\\/](lucide-react|clsx|tailwind-merge)[\\/]/,
+            },
+          ],
+        },
+      },
+    },
   },
   test: {
     globals: true,

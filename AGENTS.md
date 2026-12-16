@@ -4,11 +4,11 @@ Imoveis Franca: scraper and REST API for real-estate listings in Franca/SP, with
 
 ## Stack
 
-- TypeScript 5.3, Node >= 20.9 (CI: 22), Express 4
+- TypeScript 6.0, Node >= 22.12 (CI: 22), Express 5
 - Scraping: Puppeteer, Cheerio, Axios
 - Cache: Redis (ioredis), optional
 - Tests: Jest + ts-jest (backend), Vitest + Testing Library (`client/`)
-- Lint: ESLint (`.eslintrc.json`), Prettier
+- Lint: ESLint 10 flat config (`eslint.config.mjs`), Prettier
 - Package manager: pnpm (`pnpm-lock.yaml`, `client/pnpm-lock.yaml`)
 
 ## Commands

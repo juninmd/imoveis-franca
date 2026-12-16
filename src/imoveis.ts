@@ -169,8 +169,6 @@ export const generateList = async (query) => {
   // Use quantized params for fetching/caching to improve cache hit rate
   const baseQueryParams = getQuantizedParams(filters);
 
-  let lista: Imoveis[] = [];
-
   const promises = sites.filter(q => q.enabled).map(async (site) => {
     const cacheKeyString = cacheKeyFor(site, baseQueryParams);
     const cached = await readSiteCache(cacheKeyString);
@@ -192,7 +190,7 @@ export const generateList = async (query) => {
   });
 
   const results = await Promise.all(promises);
-  lista = results.flat();
+  let lista: Imoveis[] = results.flat();
 
   lista = sanitizeImoveis(lista);
   lista = dedupeImoveis(lista);
@@ -278,7 +276,7 @@ export async function retrieveContent(url: string, site: Site, params = undefine
       if (site.waitFor) {
         try {
           await page.waitForSelector(site.waitFor, { timeout: 10000 });
-        } catch (e) {
+        } catch {
           console.warn(`Timeout waiting for selector ${site.waitFor} on ${url}`);
         }
       }
@@ -287,7 +285,7 @@ export async function retrieveContent(url: string, site: Site, params = undefine
     } finally {
       try {
         await page.close();
-      } catch (closeError) {
+      } catch {
         console.warn(`Falha ao fechar a aba de ${url}`);
       }
     }
@@ -320,7 +318,8 @@ export const retrieImoveisSite = async (site: Site, baseQueryParams: BaseQueryPa
         const imoveis = await retrieImoveisSiteByParams(site, params, baseQueryParams)
         lista = lista.concat(imoveis);
       }
-    } else if (site.payload) {
+    } else {
+      // Sem `params` e com `payload` (o primeiro ramo já cobre "sem params e sem payload").
       const imoveis = await retrieImoveisSiteByParams(site, undefined, baseQueryParams)
       lista = lista.concat(imoveis);
     }
@@ -406,10 +405,9 @@ export function calcularValorMedioBairroPorAreaTotal(imoveis: Imoveis[]): Imovei
     let valorMedio = 0;
     if (imovel.areaTotal > 0 && imovel.endereco) {
       const key = `${imovel.endereco}|${imovel.areaTotal}`;
+      // A primeira passada registrou esta chave (mesma condição), com count >= 1.
       const stat = stats.get(key);
-      if (stat && stat.count > 0) {
-        valorMedio = stat.sum / stat.count;
-      }
+      valorMedio = stat.sum / stat.count;
     }
     return { ...imovel, valorMedioBairroPorAreaTotal: valorMedio };
   });

@@ -20,7 +20,7 @@ export async function adapter(html: string): Promise<{ imoveis: Imoveis[], qtd: 
   const imoveis: Imoveis[] = [];
   const $ = cheerio.load(html);
 
-  let qtd = 0;
+  let qtd: number;
   const lastPageMatch = html.match(/pag=(\d+)[^>]+>Última/);
   if (lastPageMatch) {
      qtd = parseInt(lastPageMatch[1]) * 15;

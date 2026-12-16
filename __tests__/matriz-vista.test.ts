@@ -45,7 +45,7 @@ describe('matrizimobiliaria.com.br (Vista, template card-imovel)', () => {
     ], 0), 'm - Comprar', HOST);
     expect(imoveis).toHaveLength(1);
     expect(qtd).toBe(24);
-    expect(imoveis[0]).toMatchObject({ link: `${HOST}/imovel/rel-3`, quartos: 0, vagas: 0, area: 0, precoPorMetro: 0, codigo: '' || undefined });
+    expect(imoveis[0]).toMatchObject({ link: `${HOST}/imovel/rel-3`, quartos: 0, vagas: 0, area: 0, precoPorMetro: 0, codigo: undefined });
   });
 
   it('config: /imoveis/<venda|aluguel>/todos com ?pagina=N, nomes unicos e sem o registro duplicado', () => {

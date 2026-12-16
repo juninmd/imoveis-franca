@@ -66,7 +66,7 @@ export async function adapter(content: any): Promise<{ imoveis: Imoveis[], qtd: 
       // O backend PHP as vezes antepoe "Warning" em HTML ao JSON.
       const start = content.indexOf('{');
       data = JSON.parse(start >= 0 ? content.slice(start) : content);
-    } catch (e) {
+    } catch {
       return { imoveis: [], qtd: 0, html: content };
     }
   }

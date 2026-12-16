@@ -95,7 +95,7 @@ export async function adapter(html: string): Promise<{ imoveis: Imovel[], qtd: n
                   }
               }
           }
-      } catch (e) {
+      } catch {
          // ignore parsing errors
       }
   }
