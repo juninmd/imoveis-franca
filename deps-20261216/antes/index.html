@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Imóveis Franca</title>
+    <meta name="description" content="Encontre os melhores imóveis em Franca. Casas, apartamentos e terrenos com os melhores preços.">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script type="module" crossorigin src="./assets/index-UnDzl8sO.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/vendor-BBlCZQ1t.js">
+    <link rel="modulepreload" crossorigin href="./assets/ui-Dme6Mrxv.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-BqX2h41F.css">
+  <link rel="manifest" href="./manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="./registerSW.js"></script></head>
+  <body>
+    <script>
+      // Aplica o tema antes da primeira pintura. Sem isto o app abria branco e piscava para
+      // o escuro depois que o React montava.
+      try {
+        var stored = localStorage.getItem('theme');
+        var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (dark) document.documentElement.classList.add('dark');
+        // O Sonido lê o tema por data-theme; o app continua usando a classe .dark.
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      } catch (e) { /* storage bloqueado: segue no tema claro */ }
+    </script>
+    <div id="root"></div>
+  </body>
+</html>
