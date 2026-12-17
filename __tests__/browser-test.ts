@@ -79,6 +79,6 @@ describe('retrieveContent function', () => {
       driver: 'unknown',
     };
 
-    await expect(retrieveContent(url, site as any)).rejects.toThrowError('Html content not found');
+    await expect(retrieveContent(url, site as any)).rejects.toThrow('Html content not found');
   });
 });

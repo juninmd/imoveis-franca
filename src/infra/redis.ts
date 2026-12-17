@@ -14,6 +14,9 @@ export class RedisConnection {
         // Sem limite de tentativas, comandos emitidos com o Redis fora do ar ficavam
         // pendurados até o timeout do cliente HTTP em vez de falharem rápido.
         maxRetriesPerRequest: 2,
+        // O ioredis 6 fala RESP3 por padrao e exige Redis >= 6.2. RESP2 mantem o protocolo do
+        // ioredis 5 e funciona com qualquer versao do servidor do cluster.
+        protocol: 2,
       });
 
       // ioredis emite 'error' no reconnect; um EventEmitter sem listener de 'error' derruba

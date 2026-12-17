@@ -22,7 +22,7 @@ function extractListing(html: string): { items: any[], total: number } | null {
   while ((m = re.exec(html)) !== null) {
     try {
       chunks.push(JSON.parse(`"${m[1]}"`));
-    } catch (_e) {
+    } catch {
       // chunk inválido, ignora
     }
   }
@@ -48,7 +48,7 @@ function extractListing(html: string): { items: any[], total: number } | null {
   try {
     const data = JSON.parse(flight.slice(jsonStart, end + 1));
     return { items: data.items || [], total: Number(data.total) || 0 };
-  } catch (_e) {
+  } catch {
     return null;
   }
 }

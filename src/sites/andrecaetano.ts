@@ -36,7 +36,7 @@ export async function adapter(html: string): Promise<{ imoveis: Imoveis[], qtd: 
     if (link.startsWith('/')) link = `https://andrecaetano.com.br${link}`;
 
     const titulo = $(el).find('.det-lista strong a').text().trim();
-    let bairro = '';
+    let bairro: string;
     const loc = $(el).find('.loc b').first().text().trim();
     if(loc) bairro = loc;
     else bairro = 'Franca';

@@ -47,7 +47,7 @@ export async function adapter(content: any): Promise<{ imoveis: Imoveis[], qtd: 
   if (typeof content === 'string') {
     try {
       data = JSON.parse(content);
-    } catch (e) {
+    } catch {
       return { imoveis: [], qtd: 0, html: content };
     }
   }
@@ -72,7 +72,7 @@ export async function adapter(content: any): Promise<{ imoveis: Imoveis[], qtd: 
     try {
       const fotos = typeof imv.jsonPhotos === 'string' ? JSON.parse(imv.jsonPhotos) : imv.jsonPhotos;
       imagens = (fotos || []).filter((f: any) => !f.flgNotShowSite).map((f: any) => f.urlPhoto || f.url).filter(Boolean);
-    } catch (e) { /* ignore */ }
+    } catch { /* ignore */ }
 
     const bairro = normalizeNeighborhoodName(imv.namDistrict || imv.namCity || 'Franca');
     const endereco = imv.namStreet ? `${imv.namStreet}, ${bairro}` : bairro;

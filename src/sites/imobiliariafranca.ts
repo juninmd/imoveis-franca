@@ -9,11 +9,11 @@ export default {
   itemsPerPage: 20,
   getPaginateParams: (page: number) => ({ url: `https://www.imobiliariafranca.com.br/api/properties?contract=venda&page=${page}` }),
   adapter: async (json: any) => {
-    let results = [];
+    let results: any[];
     if (typeof json === 'string') {
         try {
             json = JSON.parse(json);
-        } catch (e) {
+        } catch {
             return { imoveis: [], qtd: 0 };
         }
     }

@@ -30,7 +30,7 @@ const vlicitimoveis: Site = {
         if (jsonResponse && jsonResponse.html) {
             parsedHtml = jsonResponse.html;
         }
-    } catch (e) {
+    } catch {
       // not JSON, treat html as raw markup
     }
 

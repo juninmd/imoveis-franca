@@ -53,7 +53,7 @@ export async function adapter(html: string): Promise<{ imoveis: Imoveis[], qtd: 
        try {
            const fotos = typeof imv.jsonPhotos === 'string' ? JSON.parse(imv.jsonPhotos) : imv.jsonPhotos;
            imagens = fotos.map((f: any) => f.url || f).filter(Boolean);
-       } catch (e) { /* ignore */ }
+       } catch { /* ignore */ }
     } else if (imv.photos) {
        imagens = imv.photos.map((p: any) => p.url).filter(Boolean);
     }

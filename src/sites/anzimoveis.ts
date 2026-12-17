@@ -25,7 +25,7 @@ export async function adapter(html: string): Promise<{ imoveis: Imoveis[], qtd: 
 
   $('.property-card, a.card, .property, .card-imovel, .imovel-box, [class*="imovel"]').each((_i, el) => {
     const isAnchor = $(el).is('a');
-    let linkAttr = '';
+    let linkAttr: string;
     if (isAnchor) {
         linkAttr = $(el).attr('href') || '';
     } else {

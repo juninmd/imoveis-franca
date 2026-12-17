@@ -37,7 +37,7 @@ export async function adapter(html: string): Promise<{ imoveis: Imoveis[], qtd: 
     const titulo = $(el).find('.titulo_novo').text().trim() || 'IMÓVEL';
 
     const priceText = $(el).find('.valor_novo h5').text().trim();
-    let valor = 0;
+    let valor: number;
     if (priceText.toLowerCase().includes('sob consulta')) {
         valor = 0;
     } else {

@@ -66,7 +66,7 @@ export async function adapter(html: string): Promise<{ imoveis: Imoveis[], qtd: 
         }
     });
 
-    let area = 0, quartos = 0, banheiros = 0, vagas = 0;
+    let area = 0;
 
     const detailsText = li.text().toLowerCase();
 
@@ -80,13 +80,13 @@ export async function adapter(html: string): Promise<{ imoveis: Imoveis[], qtd: 
     };
 
     const quartosMatch = detailsText.match(/(\d+)\s*quarto/);
-    quartos = quartosMatch ? parseInt(quartosMatch[1]) : iconValue('fa-bed');
+    const quartos = quartosMatch ? parseInt(quartosMatch[1]) : iconValue('fa-bed');
 
     const banheirosMatch = detailsText.match(/(\d+)\s*banheiro/);
-    banheiros = banheirosMatch ? parseInt(banheirosMatch[1]) : iconValue('fa-shower');
+    const banheiros = banheirosMatch ? parseInt(banheirosMatch[1]) : iconValue('fa-shower');
 
     const vagasMatch = detailsText.match(/(\d+)\s*vaga/);
-    vagas = vagasMatch ? parseInt(vagasMatch[1]) : iconValue('fa-car');
+    const vagas = vagasMatch ? parseInt(vagasMatch[1]) : iconValue('fa-car');
 
     if (link && valor > 0) {
         imoveis.push({

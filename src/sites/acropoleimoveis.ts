@@ -2,7 +2,7 @@ import { Site, Imoveis } from '../types';
 import * as cheerio from 'cheerio';
 import { normalizeNeighborhoodName, getFixValue } from '../utils';
 
-/* eslint-disable-next-line @typescript-eslint/no-var-requires */
+/* eslint-disable-next-line @typescript-eslint/no-require-imports */
 const https = require('https');
 
 export default {

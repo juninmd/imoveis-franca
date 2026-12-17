@@ -136,7 +136,6 @@ describe('chave de cache por site', () => {
 });
 
 describe('normalização da lista', () => {
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const imovel = (over: Partial<any> = {}) => ({
     site: 's', titulo: 't', descricao: '', imagens: [], endereco: 'CENTRO',
     valor: 100000, area: 100, areaTotal: 100, quartos: 2, link: 'https://a/1',

@@ -11,6 +11,11 @@ import { FixedWindowRateLimit } from './infra/rate-limit';
 const app = express();
 const port = Number(process.env.PORT) || 3000;
 
+// O Express 5 trocou o parser de query padrao para o "simple" (querystring do Node). O front
+// manda listas pelo axios como `address[]=a&address[]=b`, que so o parser "extended" (qs)
+// transforma em array; sem isto os filtros de bairro, site e tipo eram ignorados.
+app.set('query parser', 'extended');
+
 // `req.ip` e o endereco do socket a menos que o Express saiba quantos proxies ha na frente.
 // Atras de um ingress sem isto, TODO cliente compartilha a mesma chave de rate limit e um
 // abusador devolve 429 para a base inteira. Deixamos desligado por padrao (deploy direto) e

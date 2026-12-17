@@ -2,16 +2,17 @@
   "ts-node": {
     "files": true
   },
-  "types": [
-    "node",
-    "@types/jest"
-  ],
   "compilerOptions": {
     "typeRoots": [
       "../node_modules/@types",
       "./src/types",
       "node_modules/@types"
     ],
+    "types": [
+      "node",
+      "jest"
+    ],
+    "strict": false,
     "target": "es2022",
     "module": "NodeNext",
     "lib": [

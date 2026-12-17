@@ -30,7 +30,7 @@ export async function adapter(html: string): Promise<{ imoveis: Imoveis[], qtd: 
       // Usually an array or an object with @graph
       // Count is rough estimate if not clearly defined
       qtd = 100; // fallback if JSON doesn't say
-    } catch(e) {
+    } catch {
       /* ignore */
     }
   }
