@@ -169,7 +169,11 @@ export const generateList = async (query) => {
   // Use quantized params for fetching/caching to improve cache hit rate
   const baseQueryParams = getQuantizedParams(filters);
 
-  const promises = sites.filter(q => q.enabled).map(async (site) => {
+  // Quando o usuario filtra por imobiliaria, nem le o cache das demais: num cache frio isso
+  // evitaria disparar o scraping completo dos ~171 sites para devolver um so.
+  const candidateSites = sites.filter(q => q.enabled && (!filters.sites || filters.sites.length === 0 || filters.sites.includes(q.name)));
+
+  const promises = candidateSites.map(async (site) => {
     const cacheKeyString = cacheKeyFor(site, baseQueryParams);
     const cached = await readSiteCache(cacheKeyString);
 

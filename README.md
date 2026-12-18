@@ -1,16 +1,16 @@
 # Imoveis Franca
 
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6.svg)]()
+[![TypeScript](https://img.shields.io/badge/TypeScript-6.x-3178C6.svg)]()
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)]()
 
 Web scraper de imóveis em Franca/SP. Coleta dados de anúncios de imóveis para análise e consulta.
 
 ## Funcionalidades
 
-- Web scraping de sites de imóveis em Franca-SP
-- Cache com Redis para otimização
+- Web scraping de sites de imóveis em Franca-SP (~171 provedores entre imobiliárias e portais)
+- Cache com Redis para otimização (stale-while-revalidate e cache negativo)
 - API REST para consulta dos dados
-- Frontend para visualização
+- Frontend React com filtros, ordenação, favoritos, galeria de imagens e modo claro/escuro
 
 ## Capturas de tela
 
@@ -26,13 +26,15 @@ Interface da busca com resultados reais obtidos localmente pelo Docker Compose.
 
 ## Stack
 
-- **Linguagem:** TypeScript 5.x
-- **Runtime:** Node.js 20.x
-- **Framework:** Express 4.x
-- **Scraping:** Puppeteer, Cheerio, Axios
-- **Cache:** Redis (ioredis)
-- **Testes:** Jest
-- **Lint:** ESLint
+- **Linguagem:** TypeScript 6.0
+- **Runtime:** Node.js >= 22.12 (CI em Node 22; imagem Docker em Node 24)
+- **Framework:** Express 5
+- **Scraping:** Puppeteer (Chromium), Cheerio, Axios
+- **Cache:** Redis (ioredis), opcional
+- **Frontend:** React 19, Vite 8, Tailwind CSS 4, `@juninmd/sonido`, React Query e Virtuoso
+- **Testes:** Jest (backend) e Vitest + Testing Library (`client/`)
+- **Lint:** ESLint 10 (flat config)
+- **Gerenciador de pacotes:** pnpm 10 (`pnpm-lock.yaml` e `client/pnpm-lock.yaml`)
 - **CI/CD:** GitHub Actions
 
 ## API
@@ -46,12 +48,16 @@ Interface da busca com resultados reais obtidos localmente pelo Docker Compose.
 | `minArea`, `maxArea`, `minAreaTotal`, `maxAreaTotal` | número | limitado a 10.000 m² |
 | `minBedrooms`, `minBathrooms`, `minVacancies` | número | limitado a 50 |
 | `address` | string ou lista | até 30 bairros, 120 caracteres cada |
+| `sites` | string ou lista | nomes retornados por `GET /api/sites`; apenas esses sites são consultados |
 | `tipoImovel` | string ou lista | `casa`, `apartamento`, `terreno`, `rural`, `comercial`; anúncios sem tipo reconhecido continuam na lista |
 | `q` | texto | busca em título, descrição, bairro e código, sem diferenciar acento ou caixa (até 100 caracteres) |
 
-Valores inválidos são descartados em vez de gerarem erro. A rota está limitada a 60
-requisições por minuto por IP (`429` com `Retry-After` acima disso), porque cada miss de
+Valores inválidos são descartados em vez de gerarem erro. As rotas `/api/*` estão limitadas a
+60 requisições por minuto por IP (`429` com `Retry-After` acima disso), porque cada miss de
 cache dispara um scraping completo.
+
+`GET /api/sites` — devolve `{ data: string[] }` com os nomes dos provedores habilitados
+(cache HTTP de 1 h).
 
 `GET /healthz` — health check para orquestradores, sem dependência de Redis.
 
@@ -63,6 +69,7 @@ cache dispara um scraping completo.
 | `REDIS_HOST` | `redis.databases.svc.cluster.local` | host do Redis |
 | `REDIS_PORT` | `6379` | porta do Redis |
 | `REDIS_PASSWORD` | — | senha, quando houver |
+| `TRUST_PROXY` | — | quantidade de proxies confiáveis à frente (inteiro >= 0); sem ele `req.ip` usa o endereço do socket |
 
 O Redis é opcional: se estiver fora do ar a API continua respondendo, só sem cache.
 
@@ -97,21 +104,60 @@ Cada site tem a sua entrada no Redis (`src/infra/site-cache.ts`):
 
 Portais enormes (`casamineira`, `chavesnamao`, `imovelweb`, `vivareal`, `zapimoveis`, `olx`) têm `maxPages` por site para limitar o custo de cada scraping. `zapimoveis`, `vivareal`, `imovelweb` e `olx` usam o Chromium (`driver: 'puppet'`) porque o `axios` recebe `403`.
 
-## Instalação
+## Instalação e desenvolvimento
+
+Requer Node.js >= 22.12 e pnpm 10.
 
 ```bash
 pnpm install
 ```
 
+Backend, frontend e validações:
+
+```bash
+# Lint do backend/scripts
+pnpm run lint
+
+# Testes do backend (Jest) com cobertura
+pnpm run test:coverage
+
+# Build completo: instala/builda o client e compila o TypeScript do servidor
+pnpm run build
+
+# Iniciar o servidor (porta 3000 por padrão)
+pnpm start
+
+# Frontend em modo dev (Vite em :5173, proxy de /api e /healthz para :3000)
+cd client && pnpm install && pnpm run dev
+
+# Lint e testes do frontend
+cd client && pnpm run lint && pnpm run test:coverage
+```
+
+Para servir o frontend pelo próprio Express, rode `pnpm run build` antes de `pnpm start`: o
+servidor estático aponta para `client/dist`.
+
 ## Uso
 
 ```bash
-# Build
 pnpm run build
+pnpm start
 
-# Iniciar servidor
-node dist/src/index.js
+# Health check
+curl -fsS http://localhost:3000/healthz
 ```
+
+## Estrutura
+
+- `src/index.ts`: entrypoint; inicia o servidor e aquece o cache com `generateList({})`
+- `src/server.ts`: app Express (helmet, compression, CORS, rate limit, estáticos, SPA fallback, shutdown)
+- `src/imoveis.ts`: pipeline de coleta, cache por site, normalização, filtro e ordenação
+- `src/query.ts`: parsing e quantização dos filtros
+- `src/sites/`: um provider por imobiliária/portal, registrado em `src/sites/index.ts`; parsers compartilhados em `src/sites/platforms/`
+- `src/infra/`: Chromium compartilhado (`browser.ts`), Redis, cache de sites, rate limit e single-flight
+- `client/`: frontend React/Vite com componentes em `src/components/` e hooks em `src/hooks/`
+- `scripts/`: utilitários (saúde de scrapers, anunciantes, geração de screenshots)
+- `__tests__/`: testes Jest do backend e providers
 
 ## Licença
 
