@@ -1,73 +1,39 @@
-# React + TypeScript + Vite
+# Frontend — Imóveis Franca
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicação React 19 + TypeScript 6 + Vite 8 (Tailwind CSS 4 e `@juninmd/sonido`) para buscar
+imóveis em Franca/SP consumindo a API Express do repositório.
 
-Currently, two official plugins are available:
+## Comandos
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```bash
+pnpm install
 
-## React Compiler
+# Desenvolvimento em http://localhost:5173 (proxy de /api e /healthz para :3000)
+pnpm run dev
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+# Build de produção em client/dist
+pnpm run build
 
-## Expanding the ESLint configuration
+# Preview do build
+pnpm run preview
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+# Lint e testes (Vitest + Testing Library, com cobertura)
+pnpm run lint
+pnpm run test:coverage
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Os testes de cobertura cobrem `FilterSidebar`, `HeroSearch` e `PropertyCard` com thresholds
+em `vite.config.ts`.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Estrutura
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+- `src/Home.tsx`: composição da busca, estado da URL (`useSearchState`), favoritos (`useFavorites`), grade/lista com `VirtuosoGrid`
+- `src/components/`: filtros, hero de busca, cards, galeria acessível, toast e estados vazios/carregamento
+- `src/hooks/`: estado de busca sincronizado com a URL e favoritos persistidos em `localStorage`
+- `src/api.ts`: cliente Axios para `/api/imoveis` e `/api/sites`
+- `src/sortImoveis.ts`: ordenação por preço, área e preço por m² (valores desconhecidos vão ao fim)
+
+## Requisitos do servidor
+
+Durante `pnpm run dev`, o Vite faz proxy de `/api` e `/healthz` para `http://localhost:3000`;
+suba o backend com `pnpm start` (na raiz do repositório) para ver dados reais.
