@@ -11,7 +11,7 @@ export const buildCasasoftSites = ({ clientId, name }: CasasoftConfig): Site[] =
     {
       enabled: true,
       tipo: 'venda',
-      name,
+      name: `${name} - Comprar`,
       url: `https://apiimoveisv3.casasoftsig.com/api/v3/imoveis/pesquisa`,
       driver: 'axios_rest',
       method: 'GET',
@@ -19,12 +19,12 @@ export const buildCasasoftSites = ({ clientId, name }: CasasoftConfig): Site[] =
       getPaginateParams: (page: number) => ({
         url: `https://apiimoveisv3.casasoftsig.com/api/v3/imoveis/pesquisa?filtro.clienteid=${clientId}&filtro.tipodivulgacao=v&pagina=${page}&maximo=100`
       }),
-      adapter: (payload: any) => parseCasasoft(payload, name, clientId, 'v')
+      adapter: (payload: any) => parseCasasoft(payload, name, clientId, 'v', `${name} - Comprar`)
     },
     {
       enabled: true,
       tipo: 'aluguel',
-      name,
+      name: `${name} - Alugar`,
       url: `https://apiimoveisv3.casasoftsig.com/api/v3/imoveis/pesquisa`,
       driver: 'axios_rest',
       method: 'GET',
@@ -32,12 +32,12 @@ export const buildCasasoftSites = ({ clientId, name }: CasasoftConfig): Site[] =
       getPaginateParams: (page: number) => ({
         url: `https://apiimoveisv3.casasoftsig.com/api/v3/imoveis/pesquisa?filtro.clienteid=${clientId}&filtro.tipodivulgacao=l&pagina=${page}&maximo=100`
       }),
-      adapter: (payload: any) => parseCasasoft(payload, name, clientId, 'l')
+      adapter: (payload: any) => parseCasasoft(payload, name, clientId, 'l', `${name} - Alugar`)
     }
   ] as Site[];
 };
 
-export async function parseCasasoft(payload: any, siteName: string, _clientId: string, tipo: string): Promise<{ imoveis: Imoveis[], qtd: number, html: string }> {
+export async function parseCasasoft(payload: any, siteName: string, _clientId: string, tipo: string, displayName = siteName): Promise<{ imoveis: Imoveis[], qtd: number, html: string }> {
   let body = payload;
   if (typeof payload === 'string') {
     try {
@@ -78,7 +78,7 @@ export async function parseCasasoft(payload: any, siteName: string, _clientId: s
       vagas: item.imovelVagas || 0,
       link,
       precoPorMetro: area > 0 ? valor / area : 0,
-      site: siteName,
+      site: displayName,
       entrada: valor * 0.2,
       codigo: item.imovelReferencia
     });

@@ -159,8 +159,19 @@ const toggleTipoImovel = (tipoImovel: string) => {
     );
   }, [availableSites, siteSearch]);
 
+  const clearAllFilters = () => {
+    // Mantém `tipo`: a aba Comprar/Alugar é a finalidade da busca, não um filtro a limpar.
+    setFilters(prev => ({
+      ...prev,
+      minPrice: '', maxPrice: '',
+      minBedrooms: '', minBathrooms: '', minVacancies: '',
+      minArea: '', maxArea: '', minAreaTotal: '', maxAreaTotal: '',
+      address: [], sites: [], tipoImovel: [], q: '',
+    }));
+  };
+
   return (
-    <div className="flex flex-col h-full"><div className="sticky top-0 z-10 bg-white dark:bg-gray-900 border-b border-gray-100 dark:border-gray-800 p-4 font-bold text-gray-800 dark:text-gray-200 shadow-sm flex justify-between items-center"><span>Filtros</span>{filters.minPrice || filters.maxPrice || filters.minBedrooms || filters.minBathrooms || filters.minVacancies || filters.minArea || filters.maxArea || filters.minAreaTotal || filters.maxAreaTotal || filters.address.length > 0 || (filters.tipoImovel || []).length > 0 || filters.q ? <Button variant="link" size="xs" onClick={() => setFilters({tipo: "venda", minPrice: "", maxPrice: "", minBedrooms: "", minBathrooms: "", minVacancies: "", minArea: "", maxArea: "", minAreaTotal: "", maxAreaTotal: "", address: [], sites: [], tipoImovel: [], q: ""})}>Limpar</Button> : null}</div><div className="p-5 space-y-2 flex-1 overflow-y-auto">
+    <div className="flex flex-col h-full"><div className="sticky top-0 z-10 bg-white dark:bg-gray-900 border-b border-gray-100 dark:border-gray-800 p-4 font-bold text-gray-800 dark:text-gray-200 shadow-sm flex justify-between items-center"><span>Filtros</span>{filters.minPrice || filters.maxPrice || filters.minBedrooms || filters.minBathrooms || filters.minVacancies || filters.minArea || filters.maxArea || filters.minAreaTotal || filters.maxAreaTotal || filters.address.length > 0 || (filters.sites || []).length > 0 || (filters.tipoImovel || []).length > 0 || filters.q ? <Button variant="link" size="xs" onClick={clearAllFilters}>Limpar</Button> : null}</div><div className="p-5 space-y-2 flex-1 overflow-y-auto">
 
       {/* Price */}
       <CollapsibleSection
@@ -462,13 +473,7 @@ const toggleTipoImovel = (tipoImovel: string) => {
           appearance="outline"
           size="md"
           className="w-full"
-          onClick={() => setFilters({
-            tipo: 'venda',
-            minPrice: '', maxPrice: '',
-            minBedrooms: '', minBathrooms: '', minVacancies: '',
-            minArea: '', maxArea: '', minAreaTotal: '', maxAreaTotal: '',
-            address: [], sites: [], tipoImovel: [], q: ''
-          })}
+          onClick={clearAllFilters}
           iconStart={<X size={16} strokeWidth={2.5} />}
         >
           Limpar Todos os Filtros

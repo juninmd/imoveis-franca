@@ -49,6 +49,27 @@ describe('FilterSidebar: tipo de imóvel e palavra-chave', () => {
     fireEvent.click(screen.getByRole('button', { name: 'comercial' }));
     expect(current().tipoImovel).toEqual(['comercial']);
   });
+
+  it('limpar filtros preserva a aba Alugar em vez de voltar para Comprar', () => {
+    const { current } = setup({ tipo: 'aluguel', minPrice: '1000' });
+    fireEvent.click(screen.getAllByRole('button', { name: 'Limpar' })[0]);
+    expect(current().tipo).toBe('aluguel');
+    expect(current().minPrice).toBe('');
+    fireEvent.click(screen.getByRole('button', { name: 'Limpar Todos os Filtros' }));
+    expect(current().tipo).toBe('aluguel');
+  });
+
+  it('funciona com filtros antigos sem a lista de sites', () => {
+    setup({ sites: undefined });
+    expect(screen.queryByRole('button', { name: 'Limpar' })).not.toBeInTheDocument();
+  });
+
+  it('mostra Limpar no cabeçalho quando só há filtro de imobiliária', () => {
+    const { current } = setup({ sites: ['site1.com'] });
+    fireEvent.click(screen.getAllByRole('button', { name: 'Limpar' })[0]);
+    expect(current().sites).toEqual([]);
+    expect(current().tipo).toBe('venda');
+  });
 });
 
 describe('useSearchState: tipoImovel e q na URL', () => {

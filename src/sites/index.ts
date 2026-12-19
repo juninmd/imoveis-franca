@@ -196,7 +196,6 @@ export const sites: Site[] = [
   ...dinizmartins, grupohabitat as unknown as Site, habitesefranca as unknown as Site, altagalleria as unknown as Site, magnaimoveis as unknown as Site, locallizegoldimob as unknown as Site,
   ...imoveismpb as unknown as Site[],
   imoveisemfranca,
-  luanaimoveis as unknown as Site, wi7imobiliaria as unknown as Site, fortscunha as unknown as Site,
   munhozconsultorimobiliario as unknown as Site,
   francaempreendimentos as unknown as Site,
   imobiliariaestillo,
