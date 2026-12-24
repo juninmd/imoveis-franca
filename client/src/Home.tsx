@@ -1,12 +1,13 @@
 import React, { useState, useMemo, useEffect, Suspense } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { fetchImoveis } from './api';
+import { BrandMark } from './components/BrandMark';
 import { HeroSearch } from './components/HeroSearch';
 import { PropertyCard } from './components/PropertyCard';
 import { PropertyCardSkeleton } from './components/PropertyCardSkeleton';
 import { EmptyState } from './components/EmptyState';
 import { ScrollToTop } from './components/ScrollToTop';
-import {  Menu, X, Moon, Sun, Heart, FilterX, Search, Home as HomeIcon, ArrowUpDown, AlertCircle, LayoutGrid, List , ArrowUp } from 'lucide-react';
+import {  Menu, X, Moon, Sun, Heart, FilterX, Search, ArrowUpDown, AlertCircle, LayoutGrid, List , ArrowUp } from 'lucide-react';
 import { Badge, Button, Skeleton, Spinner, SubTabs } from '@juninmd/sonido';
 import { clsx } from 'clsx';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -225,9 +226,7 @@ export const Home = () => {
       >
         <div className="p-6 border-b border-gray-100 dark:border-gray-700 flex justify-between items-center bg-white/50 dark:bg-gray-800/50 backdrop-blur-md sticky top-0 z-10 shrink-0">
           <div className="flex items-center gap-2">
-            <div className="bg-blue-600 dark:bg-blue-500 p-1.5 rounded-lg text-white">
-                <HomeIcon size={20} strokeWidth={2.5} />
-            </div>
+            <BrandMark size={36} />
             <h1 className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-indigo-600 dark:from-blue-400 dark:to-indigo-400">
               Imóveis Franca
             </h1>

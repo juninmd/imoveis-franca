@@ -43,7 +43,7 @@ describe('App Component', () => {
     render(<App />);
 
     // Check for main title
-    expect(screen.getByText('Imóveis Franca')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Imóveis Franca' })).toBeInTheDocument();
 
     // It might show loading first
     // expect(screen.getByText('Carregando...')).toBeInTheDocument();
