@@ -403,7 +403,7 @@ const toggleTipoImovel = (tipoImovel: string) => {
         </div>
       </CollapsibleSection>
 
-/* v8 ignore start */
+      {/* v8 ignore start */}
       {/* Sites */}
       <CollapsibleSection
         title={<><Home size={14} className="text-indigo-500" /> Imobiliárias</>}

@@ -32,8 +32,9 @@ As cópias literais do código antigo ficam em `legacy/`:
 
 ## Tema e ponte visual
 
-- `@juninmd/sonido/styles.css` é importado **uma vez** em `client/src/main.tsx`, antes de
-  `index.css`.
+- `@juninmd/sonido/styles.css` é importado **uma vez** em `client/src/index.css`, depois do
+  `@layer theme, base, sonido, components, utilities`. Importado antes do Tailwind (como era em
+  `main.tsx`), o preflight venceria o Sonido e zeraria cor e padding dos botões.
 - O app pinta o tema pela classe `.dark`; o Sonido lê `data-theme`. O boot script de
   `client/index.html` e o efeito de tema em `Home.tsx` escrevem os dois (`dark`/`light`),
   então não há piscada nem divergência entre os temas.
