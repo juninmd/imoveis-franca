@@ -219,7 +219,7 @@ export const Home = () => {
       {/* Sidebar */}
       <aside
         className={clsx(
-          "fixed lg:sticky top-0 left-0 z-50 h-screen w-80 bg-white/70 dark:bg-gray-800/70 backdrop-blur-xl border-r border-gray-200 dark:border-gray-700 overflow-y-auto transition-transform duration-300 transform lg:translate-x-0 shadow-2xl lg:shadow-none flex flex-col",
+          "fixed lg:sticky top-0 left-0 z-50 h-dvh w-80 bg-white dark:bg-gray-800 lg:bg-white/70 lg:dark:bg-gray-800/70 lg:backdrop-blur-xl border-r border-gray-200 dark:border-gray-700 overflow-y-auto transition-transform duration-300 transform lg:translate-x-0 shadow-2xl lg:shadow-none flex flex-col",
           isSidebarOpen ? "translate-x-0" : "-translate-x-full"
         )}
       >
@@ -302,7 +302,7 @@ export const Home = () => {
           addresses={allAddresses}
         />
 
-        <header id="resultados" className="bg-white/70 dark:bg-gray-900/70 backdrop-blur-xl border-b border-gray-200/50 dark:border-gray-800/50 px-6 py-4 sticky top-0 z-30 flex items-center justify-between shadow-sm flex-wrap gap-4 transition-all duration-300 supports-[backdrop-filter]:bg-white/60">
+        <header id="resultados" className="bg-white/70 dark:bg-gray-900/70 backdrop-blur-xl border-b border-gray-200/50 dark:border-gray-800/50 px-4 py-2 sm:px-6 sm:py-4 sticky top-0 z-30 flex items-center justify-between shadow-sm flex-wrap gap-x-4 gap-y-1 sm:gap-4 transition-all duration-300 supports-[backdrop-filter]:bg-white/60">
           <div className="flex items-center gap-4">
             <div className="relative">
               <button
@@ -326,7 +326,7 @@ export const Home = () => {
                ) : (
                  <>
                     <Search size={18} className="text-gray-400" />
-                    {sortedImoveis.length} <span className="hidden sm:inline">imóveis para {filters.tipo === 'aluguel' ? 'alugar' : 'comprar'}</span>
+                    {sortedImoveis.length} {sortedImoveis.length === 1 ? 'imóvel' : 'imóveis'} <span className="hidden sm:inline">para {filters.tipo === 'aluguel' ? 'alugar' : 'comprar'}</span>
                     {imoveis && imoveis.length > 0 && (
                         <span className="hidden md:inline ml-2 pl-2 border-l border-gray-300 dark:border-gray-700 text-sm font-normal text-gray-500 dark:text-gray-400">
                            Buscando em <strong>{new Set(imoveis.map(i => i.site)).size}</strong> sites
@@ -363,16 +363,19 @@ export const Home = () => {
                 {darkMode ? <Sun size={20} /> : <Moon size={20} />}
              </Button>
 
-             <SubTabs
-                label="Modo de visualização"
-                items={[
-                  { key: 'grid', label: 'Visualização em grade', icon: <LayoutGrid size={18} /> },
-                  { key: 'list', label: 'Visualização em lista', icon: <List size={18} /> },
-                ]}
-                value={viewMode}
-                onChange={setViewMode}
-                iconsOnly
-             />
+             {/* Abaixo de `md` grade e lista desenham o mesmo cartão: ali o seletor só ocupava a barra. */}
+             <div className="hidden md:block">
+               <SubTabs
+                  label="Modo de visualização"
+                  items={[
+                    { key: 'grid', label: 'Visualização em grade', icon: <LayoutGrid size={18} /> },
+                    { key: 'list', label: 'Visualização em lista', icon: <List size={18} /> },
+                  ]}
+                  value={viewMode}
+                  onChange={setViewMode}
+                  iconsOnly
+               />
+             </div>
 
             {/* Ordenação também no mobile: estava atrás de `hidden sm:flex`, ou seja, a maior
                 parte do tráfego não conseguia ordenar a lista. */}
@@ -523,7 +526,7 @@ export const Home = () => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 20 }}
             onClick={scrollToTop}
-            className="fixed bottom-6 right-6 p-3 rounded-full bg-blue-600 text-white shadow-lg hover:bg-blue-700 transition-colors z-50 flex items-center justify-center"
+            className="fixed bottom-6 right-6 p-3 rounded-full bg-blue-600 text-white shadow-lg hover:bg-blue-700 transition-colors z-30 flex items-center justify-center"
             title="Voltar ao topo"
             aria-label="Voltar ao topo"
           >
