@@ -129,13 +129,15 @@ export const PropertyCard: React.FC<PropertyCardProps> = memo(({ imovel, isFavor
               {imovel.imagens.length > 1 && (
                 <>
                   <button
-                    className="absolute left-2 top-1/2 -translate-y-1/2 p-1.5 bg-black/40 hover:bg-black/60 text-white rounded-full opacity-0 group-hover/card:opacity-100 transition-opacity z-10 pointer-events-auto"
+                    aria-label="Foto anterior"
+                    className="absolute left-2 top-1/2 -translate-y-1/2 p-1.5 bg-black/40 hover:bg-black/60 text-white rounded-full can-hover:opacity-0 group-hover/card:opacity-100 focus-visible:opacity-100 transition-opacity z-10 pointer-events-auto"
                     onClick={(e) => { e.stopPropagation(); setCurrentImgIndex((prev) => (prev - 1 + imovel.imagens.length) % imovel.imagens.length); setImageLoaded(false); }}
                   >
                     <ChevronLeft size={20} />
                   </button>
                   <button
-                    className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 bg-black/40 hover:bg-black/60 text-white rounded-full opacity-0 group-hover/card:opacity-100 transition-opacity z-10 pointer-events-auto"
+                    aria-label="Próxima foto"
+                    className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 bg-black/40 hover:bg-black/60 text-white rounded-full can-hover:opacity-0 group-hover/card:opacity-100 focus-visible:opacity-100 transition-opacity z-10 pointer-events-auto"
                     onClick={(e) => { e.stopPropagation(); setCurrentImgIndex((prev) => (prev + 1) % imovel.imagens.length); setImageLoaded(false); }}
                   >
                     <ChevronRight size={20} />
@@ -157,7 +159,8 @@ export const PropertyCard: React.FC<PropertyCardProps> = memo(({ imovel, isFavor
 
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent opacity-80" />
 
-          <div className="absolute top-3 right-3 flex flex-col gap-2 translate-x-12 group-hover/card:translate-x-0 transition-transform duration-300 z-10">
+          {/* Só se escondem onde existe mouse: no toque não há hover para trazê-los de volta. */}
+          <div className="absolute top-3 right-3 flex flex-col gap-2 can-hover:translate-x-12 group-hover/card:translate-x-0 group-focus-within/card:translate-x-0 transition-transform duration-300 z-10">
              <button
                 onClick={(e) => {
                    e.stopPropagation();
