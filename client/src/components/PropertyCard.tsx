@@ -196,7 +196,7 @@ export const PropertyCard: React.FC<PropertyCardProps> = memo(({ imovel, isFavor
                  tone="neutral"
                  appearance="solid"
                  className="uppercase tracking-wider"
-                 style={{ background: 'rgba(0, 0, 0, 0.4)', border: '1px solid rgba(255, 255, 255, 0.2)' }}
+                 style={{ background: 'rgba(0, 0, 0, 0.4)', border: '1px solid rgba(255, 255, 255, 0.2)', color: '#fff' }}
                >
                   {imovel.site.replace('www.', '')}
                </Badge>

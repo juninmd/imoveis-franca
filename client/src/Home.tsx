@@ -337,7 +337,7 @@ export const Home = () => {
             </h2>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
              <Button
                 onClick={() => setShowFavoritesOnly(prev => !prev)}
                 aria-pressed={showFavoritesOnly}

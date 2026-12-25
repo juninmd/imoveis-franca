@@ -1,4 +1,8 @@
+/* A ordem das camadas decide quem vence: o Sonido fica depois do preflight (que zera padding e
+   cor de todo botao e link) e antes dos utilitarios (um `w-full` no JSX ainda sobrescreve). */
+@layer theme, base, sonido, components, utilities;
 @import "tailwindcss";
+@import "@juninmd/sonido/styles.css";
 
 @variant dark (&:where(.dark, .dark *));
 
