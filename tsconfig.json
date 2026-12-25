@@ -21,6 +21,8 @@
     ],
     "moduleResolution": "node16",
     "isolatedModules": true,
+    // puppeteer-extra 3.3.6 (sem versão nova) declara executablePath() síncrono; no puppeteer 25 é Promise.
+    "skipLibCheck": true,
     "rootDir": "./",
     "outDir": "dist",
     "allowSyntheticDefaultImports": true,

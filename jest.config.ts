@@ -3,10 +3,11 @@ import type { Config } from 'jest';
 const config: Config = {
   transform: {
     '^.+\\.tsx?$': 'ts-jest',
-    // p-limit 7 (e o yocto-queue) só existem como ESM: o ts-jest os converte para CommonJS.
+    // Só existem como ESM: p-limit 7 (e o yocto-queue) e o parse5 8 (com o entities) e o css-what 8 que os
+    // overrides de segurança dão ao cheerio. O ts-jest os converte para CommonJS.
     '^.+\\.jsx?$': ['ts-jest', { tsconfig: { allowJs: true } }],
   },
-  transformIgnorePatterns: ['/node_modules/\\.pnpm/(?!(p-limit|yocto-queue)@)'],
+  transformIgnorePatterns: ['/node_modules/\\.pnpm/(?!(p-limit|yocto-queue|parse5|entities|css-what)@)'],
   testEnvironment: 'node',
   testMatch: ['**/__tests__/**/*.ts'],
   testPathIgnorePatterns: ['/node_modules/', '/client/', 'content.ts'],
