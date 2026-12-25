@@ -119,16 +119,25 @@ export const Home = () => {
     );
   };
 
-  const { data: imoveis, isLoading, isError, refetch, isFetching } = useQuery({
-    queryKey: ['imoveis', debouncedFilters],
-    queryFn: () => fetchImoveis({ ...debouncedFilters }),
+  // O bairro é filtrado aqui, não no servidor: as opções do filtro saem deste resultado, então
+  // buscar já filtrado fazia os outros bairros sumirem da lista ao marcar o primeiro.
+  const searchFilters = { ...debouncedFilters, address: [] };
+  const { data: allImoveis, isLoading, isError, refetch, isFetching } = useQuery({
+    queryKey: ['imoveis', searchFilters],
+    queryFn: () => fetchImoveis(searchFilters),
     staleTime: 1000 * 60 * 5, // 5 minutes
   });
 
+  const imoveis = useMemo(() => {
+    if (!allImoveis || filters.address.length === 0) return allImoveis;
+    const selected = new Set(filters.address);
+    return allImoveis.filter((i) => selected.has(i.endereco));
+  }, [allImoveis, filters.address]);
+
   // Completa favoritos antigos (salvos quando só guardávamos o link) com os dados do anúncio.
   useEffect(() => {
-    if (imoveis) syncFavorites(imoveis);
-  }, [imoveis, syncFavorites]);
+    if (allImoveis) syncFavorites(allImoveis);
+  }, [allImoveis, syncFavorites]);
 
   // Fetch available sites for the filter
   const { data: availableSites } = useQuery({
@@ -138,9 +147,9 @@ export const Home = () => {
   });
 
   // Extract unique addresses for the filter
-  const allAddresses = useMemo(() => imoveis
-    ? Array.from(new Set(imoveis.map((i) => i.endereco).filter(Boolean)))
-    : [], [imoveis]);
+  const allAddresses = useMemo(() => allImoveis
+    ? Array.from(new Set(allImoveis.map((i) => i.endereco).filter(Boolean)))
+    : [], [allImoveis]);
 
   const sortedImoveis = useMemo(() => {
     // Os favoritos vêm do armazenamento local, não do resultado da busca: antes eles sumiam
