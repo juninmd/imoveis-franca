@@ -1,4 +1,8 @@
-# Imoveis Franca
+<p align="center">
+  <img src="./client/public/favicon.svg" alt="Logotipo do Imóveis Franca: três casas em degrau sobre fundo azul" width="104">
+</p>
+
+# Imóveis Franca
 
 [![TypeScript](https://img.shields.io/badge/TypeScript-6.x-3178C6.svg)]()
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)]()

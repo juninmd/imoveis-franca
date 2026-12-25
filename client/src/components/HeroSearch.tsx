@@ -3,6 +3,7 @@ import { Search, Tag, Key, MapPin, DollarSign, BedDouble } from 'lucide-react';
 import { clsx } from 'clsx';
 import { motion } from 'framer-motion';
 import { Button } from '@juninmd/sonido';
+import { BrandMark } from './BrandMark';
 
 export interface HeroFilters {
   tipo: 'venda' | 'aluguel';
@@ -34,7 +35,7 @@ export function HeroSearch<T extends HeroFilters>({ filters, setFilters, address
   const wrapperClass = "group flex-1 min-w-[140px] border border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-700/50 rounded-xl flex items-center px-3 transition-all duration-300 focus-within:ring-4 focus-within:ring-blue-500/20 focus-within:border-blue-500 focus-within:bg-white dark:focus-within:bg-gray-800 hover:border-blue-300 dark:hover:border-blue-500 hover:bg-white dark:hover:bg-gray-800 hover:shadow-[0_4px_20px_-4px_rgba(59,130,246,0.15)] shadow-inner overflow-hidden relative";
 
   return (
-    <div className="relative overflow-hidden bg-gradient-to-br from-blue-700 via-blue-600 to-indigo-900 dark:from-gray-900 dark:via-gray-800 dark:to-indigo-950 px-4 sm:px-6 pt-16 pb-24 sm:pb-32">
+    <div className="relative overflow-hidden bg-gradient-to-br from-blue-700 via-blue-600 to-indigo-900 dark:from-gray-900 dark:via-gray-800 dark:to-indigo-950 px-4 sm:px-6 pt-8 lg:pt-16 pb-24 sm:pb-32">
 
       {/* Decorative background elements */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -49,6 +50,11 @@ export function HeroSearch<T extends HeroFilters>({ filters, setFilters, address
         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
         className="relative z-10 max-w-5xl mx-auto"
       >
+        {/* No desktop a marca fica na barra lateral, que no celular abre fechada. */}
+        <div className="lg:hidden flex items-center justify-center gap-2.5 mb-8 text-white text-lg font-bold">
+          <span className="rounded-[10px] ring-1 ring-white/40"><BrandMark size={36} /></span>
+          Imóveis Franca
+        </div>
         <motion.h1
            initial={{ opacity: 0, y: 20 }}
            animate={{ opacity: 1, y: 0 }}
