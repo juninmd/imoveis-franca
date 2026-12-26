@@ -1,49 +1,51 @@
 # AGENTS.md
 
-Imoveis Franca: scraper and REST API for real-estate listings in Franca/SP, with a React frontend in `client/`. Results are cached in Redis.
-
-## Stack
-
-- TypeScript 6.0, Node >= 22.12 (CI: 22), Express 5
-- Scraping: Puppeteer, Cheerio, Axios
-- Cache: Redis (ioredis), optional
-- Tests: Jest + ts-jest (backend), Vitest + Testing Library (`client/`)
-- Lint: ESLint 10 flat config (`eslint.config.mjs`), Prettier
-- Package manager: pnpm (`pnpm-lock.yaml`, `client/pnpm-lock.yaml`)
+Imóveis Franca: scrapes real-estate listings of Franca-SP, caches them per site in Redis and serves a REST API plus a React frontend (`client/`). Two pnpm projects, root and `client/`, each with its own lockfile and no workspace.
 
 ## Commands
 
-- Install: `pnpm install`
-- Build: `pnpm build` (installs and builds `client/`, then `tsc -p tsconfig.json`)
-- Start: `pnpm start` (`node dist/src/index.js`)
-- Lint: `pnpm lint`
-- Test: `pnpm test` (Jest); `pnpm test:coverage` for coverage
-- Frontend: `cd client && pnpm run test`, `pnpm run test:coverage`, `pnpm run lint`
-- Clean: `pnpm clean`
-- CI (`.github/workflows/ci.yml`): lint, client coverage, build, backend coverage
+```bash
+pnpm install && pnpm build   # build also installs client/, then runs tsc into dist/
+pnpm demo                    # the real app with invented listings: no Redis, no scraping (needs the build)
+pnpm lint                    # server and scripts; client/ has its own
+pnpm test                    # Jest, no network; src/ outside sites/ must stay at 100% coverage
+cd client && pnpm run lint && pnpm run test:coverage && pnpm run build
+pnpm screenshots             # README images, against a running `pnpm demo`
+```
 
-## Structure
+CI (`ci.yml`) runs lint, client coverage, build and backend coverage. Run the same before a PR.
 
-- `src/index.ts`, `src/server.ts`: entry point and Express app
-- `src/imoveis.ts`, `src/query.ts`: listing pipeline and query filters
-- `src/sites/`: one scraper per site or agency, registered in `src/sites/index.ts`
-- `src/infra/`: browser, cache and infrastructure helpers. `src/utils/`, `src/types/`
-- `__tests__/`: one test file per provider plus shared suites. `__mocks__/`: module mocks
-- `client/`: Vite/React frontend (`src/components/`, `src/hooks/`)
-- `scripts/`: utility scripts (listing advertisers, preview screenshots)
+Use `pnpm demo` for UI work. `pnpm start` scrapes all 162 enabled searches at boot (`src/index.ts`), so never run it just to look at a screen.
 
-## Conventions
+## Map
 
-- Add a provider as `src/sites/<name>.ts` plus a test in `__tests__/`, and register it in `src/sites/index.ts`.
-- Tests and lint must pass before merge; CI runs both.
+- `src/server.ts`: Express app, rate limit, static files, SPA fallback, shutdown
+- `src/imoveis.ts`: `generateList`, the pipeline (cache, scrape, sanitize, dedupe, filter, sort)
+- `src/query.ts`: parses filters; `getQuantizedParams` is the only thing that reaches the cache key
+- `src/infra/`: shared Chromium, Redis, per-site cache, single-flight, rate limit
+- `src/sites/<name>.ts`: one provider each, registered in `src/sites/index.ts`; shared parsers in `platforms/`
+- `client/src/Home.tsx`: page state and layout; `hooks/useSearchState.ts` keeps the search in the URL
+- `scripts/demo.ts`, `demo-data.ts`: demo server; it replaces only the cache layer
+- `docs/provedores.md`: portal limits and every site already evaluated. Read it before adding or "fixing" a provider
+
+## Adding a provider
+
+1. Check `docs/provedores.md` and look for the platform in `src/sites/platforms/`.
+2. Create `src/sites/<name>.ts`, register it, and add a test in `__tests__/` with a piece of its real HTML.
+3. Site names are cache keys and filter values: keep them unique and stable.
 
 ## Gotchas
 
-- Env vars: `PORT` (3000), `REDIS_HOST`, `REDIS_PORT`, `REDIS_PASSWORD`, `TRUST_PROXY`. Redis is optional: the API answers without cache when it is down.
-- `GET /api/imoveis` is rate-limited to 60 requests/min per IP. Each cache miss runs a full scrape, so keep the limit.
-- `GET /healthz` must stay free of Redis dependencies (orchestrator health check).
-- The shared Chromium recycles (`browser.recycle`, `src/infra/browser.ts`) after an empty first page.
-- Do not commit `.env` or secrets. `.gitleaksignore` and `.trivyignore` hold scanner exceptions.
+- A new query parameter must not enter the cache key unless some site's `translateParams` uses it. Each new key costs a full scrape.
+- `params` and `payload` of a site are module objects shared by concurrent requests: copy, never mutate.
+- Unknown numbers arrive as `0` or `NaN`. Sorting and averages must treat them as "unknown", not as cheapest.
+- `GET /healthz` stays free of Redis, and the API must answer when Redis is down.
+- Keep the 60 requests/min limit on `/api`: a cache miss starts dozens of requests to third parties.
+- Listings with an empty `tipoImovel` pass the type filter on purpose.
+- The "Abaixo da Média" rule (`calcularValorMedioBairroPorAreaTotal`) is a product decision of the owner. Do not change it on your own.
+- Tests never touch the network. Demo listings and names are invented: do not attribute fake ads to real agencies.
+- A push to `master` publishes the Docker image to GHCR (`deploy.yml`).
+- `.gitleaksignore` and `.trivyignore` hold scanner exceptions. Never commit `.env` or secrets.
 
 <!-- base-actions-main-policy -->
 ## GitHub Actions — padrão obrigatório (@main)
