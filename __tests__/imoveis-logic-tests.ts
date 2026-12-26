@@ -26,6 +26,7 @@ jest.mock('p-limit', () => {
 });
 
 // Mock Redis
+jest.mock('../src/infra/retry', () => ({ ...jest.requireActual('../src/infra/retry'), sleep: jest.fn().mockResolvedValue(undefined) }));
 jest.mock('../src/infra/redis', () => {
   const mockRedisImpl = {
     getKey: jest.fn(),

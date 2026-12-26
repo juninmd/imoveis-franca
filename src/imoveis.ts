@@ -4,6 +4,7 @@ import pLimit from 'p-limit';
 import { sites } from './sites';
 import browser from './infra/browser';
 import singleFlight from './infra/single-flight';
+import { isTransient, retryDelayMs, sleep } from './infra/retry';
 import { CachedSite, extendSiteCache, readSiteCache, writeSiteCache } from './infra/site-cache';
 import { inferTipoImovel, normalizeText } from './utils';
 import { getQuantizedParams, parseFilters } from './query';
@@ -258,11 +259,18 @@ export async function getImoveis(site: Site, params = undefined, baseQueryParams
 
     return { imoveis: imoveisComTipo, qtd, page };
   } catch (error) {
+    // Um 404 ou 403 responde igual na proxima vez: insistir so multiplicava por 4 as requisicoes a um site
+    // que ja disse nao. O que e passageiro ganha uma pausa crescente, em vez de 4 tentativas coladas.
+    if (!isTransient(error)) {
+      console.error(`Giving up on ${site.url} page ${page}`, error.message);
+      return { imoveis: [], qtd: 0, page };
+    }
     if (retry > 2) {
       console.error(`Max retries reached for ${site.url} page ${page}`);
       return { imoveis: [], qtd: 0, page };
     }
     console.error(`Retry ${site.url} page ${page}, attempt ${retry + 1}`, error.message);
+    await sleep(retryDelayMs(retry, error));
     return await getImoveis(site, params, baseQueryParams, page, retry + 1);
   }
 }

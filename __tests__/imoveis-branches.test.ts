@@ -1,6 +1,7 @@
 import { filterImoveis, generateList, calcularValorMedioBairroPorAreaTotal, retrieImoveisSite, sortImoveis } from '../src/imoveis';
 import { Imoveis } from '../src/types';
 
+jest.mock('../src/infra/retry', () => ({ ...jest.requireActual('../src/infra/retry'), sleep: jest.fn().mockResolvedValue(undefined) }));
 jest.mock('../src/infra/redis');
 // We will mock sites differently per test if needed, or global
 jest.mock('../src/sites', () => ({
