@@ -240,4 +240,19 @@ describe('PropertyCard', () => {
       const i2 = { ...mockImovel, valorMedioBairroPorAreaTotal: 100000, areaTotal: 100, precoPorMetro: 1000 };
       render(<PropertyCard imovel={i2} isFavorite={false} onToggleFavorite={vi.fn()} />);
   });
+
+  it('hides card controls only on devices that can hover, so touch users can reach them', () => {
+    render(<PropertyCard imovel={{ ...mockImovel, imagens: ['img1.jpg', 'img2.jpg'] }} isFavorite={false} onToggleFavorite={vi.fn()} />);
+    const controls = [
+      screen.getByRole('button', { name: 'Favoritar' }).parentElement!,
+      screen.getByRole('button', { name: 'Foto anterior' }),
+      screen.getByRole('button', { name: 'Próxima foto' }),
+    ];
+    for (const control of controls) {
+      const classes = control.className.split(' ');
+      expect(classes).not.toContain('translate-x-12');
+      expect(classes).not.toContain('opacity-0');
+      expect(classes.some(name => /^can-hover:(translate-x-12|opacity-0)$/.test(name))).toBe(true);
+    }
+  });
 });

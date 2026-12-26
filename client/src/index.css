@@ -6,6 +6,9 @@
 
 @variant dark (&:where(.dark, .dark *));
 
+/* Aparelho com mouse. Fica antes dos `group-hover:` na folha final, então o hover vence. */
+@custom-variant can-hover (@media (hover: hover));
+
 @theme {
   --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
 }
