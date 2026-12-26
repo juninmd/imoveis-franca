@@ -59,10 +59,10 @@ pnpm preview:sonido
 ```
 
 ```bash
-node C:/Users/jr_ac/AppData/Local/Temp/opencode/shot/full.cjs \
+node <abs>/shot/full.cjs \
   "http://localhost:5313/docs/sonido-migration/preview.html" \
   "<abs>/docs/sonido-migration/antes-depois-dark.png"
-node C:/Users/jr_ac/AppData/Local/Temp/opencode/shot/full.cjs \
+node <abs>/shot/full.cjs \
   "http://localhost:5313/docs/sonido-migration/preview.html?theme=light" \
   "<abs>/docs/sonido-migration/antes-depois-light.png"
 ```
