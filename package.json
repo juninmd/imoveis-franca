@@ -67,9 +67,14 @@
       "ws@8.22.0": ">=8.23.0 <9.0.0",
       "basic-ftp@5.3.1": ">=6.2.6 <7.0.0",
       "css-what@6": ">=8.1.0 <9.0.0",
+      "domutils@3": ">=4.1.0 <5.0.0",
       "parse5@7": ">=8.1.1 <9.0.0",
       "glob@>=10 <14.0.6": ">=14.0.6 <15.0.0",
       "minimatch@>=9 <11.0.8": ">=11.0.8 <12.0.0"
+    },
+    "patchedDependencies": {
+      "css-select@5.2.2": "patches/css-select@5.2.2.patch",
+      "cheerio-select@2.1.0": "patches/cheerio-select@2.1.0.patch"
     }
   },
   "packageManager": "pnpm@10.34.5"

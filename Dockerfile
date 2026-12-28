@@ -1,6 +1,6 @@
 FROM node:24-slim AS builder
 WORKDIR /app
-RUN corepack enable && corepack prepare pnpm@9 --activate
+RUN corepack enable && corepack prepare pnpm@10.34.5 --activate
 
 # Build Client
 COPY client/package*.json ./client/
@@ -10,6 +10,7 @@ RUN cd client && npm run build
 
 # Build Server
 COPY package.json pnpm-lock.yaml ./
+COPY patches ./patches
 RUN pnpm install
 COPY . .
 RUN pnpm run build:release || pnpm exec tsc -p tsconfig.json
@@ -18,9 +19,10 @@ RUN pnpm run build:release || pnpm exec tsc -p tsconfig.json
 # corepack (~43MB) nem a store do pnpm.
 FROM node:24-slim AS prod-deps
 WORKDIR /app
-RUN corepack enable && corepack prepare pnpm@9 --activate
+RUN corepack enable && corepack prepare pnpm@10.34.5 --activate
 ENV PUPPETEER_SKIP_DOWNLOAD=true
 COPY package.json pnpm-lock.yaml ./
+COPY patches ./patches
 RUN pnpm install --prod --frozen-lockfile
 
 FROM node:24-slim
