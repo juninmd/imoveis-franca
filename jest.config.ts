@@ -7,7 +7,7 @@ const config: Config = {
     // overrides de segurança dão ao cheerio. O ts-jest os converte para CommonJS.
     '^.+\\.jsx?$': ['ts-jest', { tsconfig: { allowJs: true } }],
   },
-  transformIgnorePatterns: ['/node_modules/\\.pnpm/(?!(p-limit|yocto-queue|parse5|entities|css-what)@)'],
+  transformIgnorePatterns: ['/node_modules/\\.pnpm/(?!(p-limit|yocto-queue|parse5|entities|css-what|domutils|domhandler|dom-serializer|domelementtype)@)'],
   testEnvironment: 'node',
   testMatch: ['**/__tests__/**/*.ts'],
   testPathIgnorePatterns: ['/node_modules/', '/client/', 'content.ts'],

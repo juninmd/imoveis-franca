@@ -45,6 +45,7 @@ Use `pnpm demo` for UI work. `pnpm start` scrapes all 162 enabled searches at bo
 - The "Abaixo da Média" rule (`calcularValorMedioBairroPorAreaTotal`) is a product decision of the owner. Do not change it on your own.
 - Tests never touch the network. Demo listings and names are invented: do not attribute fake ads to real agencies.
 - A push to `master` publishes the Docker image to GHCR (`deploy.yml`).
+- cheerio 1.2.0 still asks for domutils 3, which has no patched release. `pnpm.overrides` gives it domutils 4 and `patches/` puts back the `isTag` export that css-select and cheerio-select expect. Drop both when cheerio moves to domutils 4.
 - `.gitleaksignore` and `.trivyignore` hold scanner exceptions. Never commit `.env` or secrets.
 
 <!-- base-actions-main-policy -->
