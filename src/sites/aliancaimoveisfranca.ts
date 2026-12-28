@@ -73,7 +73,6 @@ export default {
             precoPorMetro: area > 0 ? price / area : 0,
             entrada: 0,
             tipo: 'venda',
-            valorMedioBairroPorAreaTotal: 0
         });
       }
     });

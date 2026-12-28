@@ -2,7 +2,6 @@ import axios from 'axios';
 import {
   filterImoveis,
   sortImoveis,
-  calcularValorMedioBairroPorAreaTotal,
   generateList
 } from '../src/imoveis';
 import RedisConnection from '../src/infra/redis';
@@ -147,23 +146,6 @@ describe('Imoveis Logic', () => {
       expect(result[0].precoPorMetro).toBe(1000);
       expect(result[1].precoPorMetro).toBe(3000);
       expect(result[2].precoPorMetro).toBe(5000);
-    });
-  });
-
-  describe('calcularValorMedioBairroPorAreaTotal', () => {
-    it('should calculate averages correctly', () => {
-      const imoveis = [
-        { ...mockImovel, endereco: 'A', areaTotal: 100, valor: 1000 },
-        { ...mockImovel, endereco: 'A', areaTotal: 100, valor: 2000 },
-        { ...mockImovel, endereco: 'A', areaTotal: 200, valor: 5000 }
-      ];
-      const result = calcularValorMedioBairroPorAreaTotal(imoveis);
-
-      const item1 = result.find(i => i.valor === 1000);
-      expect(item1?.valorMedioBairroPorAreaTotal).toBe(1500); // (1000+2000)/2
-
-      const item3 = result.find(i => i.valor === 5000);
-      expect(item3?.valorMedioBairroPorAreaTotal).toBe(5000);
     });
   });
 
