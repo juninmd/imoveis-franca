@@ -20,7 +20,7 @@ Use `pnpm demo` for UI work. `pnpm start` scrapes all 162 enabled searches at bo
 ## Map
 
 - `src/server.ts`: Express app, rate limit, static files, SPA fallback, shutdown
-- `src/imoveis.ts`: `generateList`, the pipeline (cache, scrape, sanitize, dedupe, filter, sort)
+- `src/imoveis.ts`: `generateList`, the pipeline (cache, scrape, sanitize, dedupe, mark below average, filter, sort)
 - `src/query.ts`: parses filters; `getQuantizedParams` is the only thing that reaches the cache key
 - `src/infra/`: shared Chromium, Redis, per-site cache, single-flight, rate limit
 - `src/sites/<name>.ts`: one provider each, registered in `src/sites/index.ts`; shared parsers in `platforms/`
@@ -42,7 +42,7 @@ Use `pnpm demo` for UI work. `pnpm start` scrapes all 162 enabled searches at bo
 - `GET /healthz` stays free of Redis, and the API must answer when Redis is down.
 - Keep the 60 requests/min limit on `/api`: a cache miss starts dozens of requests to third parties.
 - Listings with an empty `tipoImovel` pass the type filter on purpose.
-- The "Abaixo da Média" rule (`calcularValorMedioBairroPorAreaTotal`) is a product decision of the owner. Do not change it on your own.
+- The "Abaixo da Média" rule (`src/below-average.ts`) is a product decision of the owner: R$/m² at least 10% below the median of the same neighbourhood, property type and purpose, with 3 different listings or more, computed before the filters. Do not change it on your own.
 - Tests never touch the network. Demo listings and names are invented: do not attribute fake ads to real agencies.
 - A push to `master` publishes the Docker image to GHCR (`deploy.yml`).
 - cheerio 1.2.0 still asks for domutils 3, which has no patched release. `pnpm.overrides` gives it domutils 4 and `patches/` puts back the `isTag` export that css-select and cheerio-select expect. Drop both when cheerio moves to domutils 4.

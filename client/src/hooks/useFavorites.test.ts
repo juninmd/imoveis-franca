@@ -7,7 +7,7 @@ const imovel = (over: Partial<Imovel> = {}): Imovel => ({
   site: 'exemplo.com.br', titulo: 'Casa', descricao: '', imagens: [], endereco: 'CENTRO',
   valor: 350000, area: 90, areaTotal: 180, quartos: 3, link: 'https://exemplo/1',
   banheiros: 2, vagas: 1, precoPorMetro: 1944, entrada: 70000,
-  valorMedioBairroPorAreaTotal: 0, tipo: 'venda', ...over,
+  tipo: 'venda', ...over,
 });
 
 describe('useFavorites', () => {

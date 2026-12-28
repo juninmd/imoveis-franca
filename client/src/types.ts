@@ -13,7 +13,7 @@ export interface Imovel {
   vagas: number;
   precoPorMetro: number;
   entrada: number;
-  valorMedioBairroPorAreaTotal: number;
+  abaixoDaMedia?: boolean;
   tipo: 'venda' | 'aluguel' | 'ambos';
   codigo?: string;
   tipoImovel?: string;

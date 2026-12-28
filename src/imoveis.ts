@@ -1,6 +1,7 @@
 import { stringify as stringifyQuery } from 'qs';
 import axios from 'axios';
 import pLimit from 'p-limit';
+import { marcarAbaixoDaMedia } from './below-average';
 import { sites } from './sites';
 import browser from './infra/browser';
 import singleFlight from './infra/single-flight';
@@ -199,9 +200,10 @@ export const generateList = async (query) => {
 
   lista = sanitizeImoveis(lista);
   lista = dedupeImoveis(lista);
+  // Antes dos filtros: a busca "até R$ 200 mil" não pode mudar qual é o preço do bairro.
+  lista = marcarAbaixoDaMedia(lista);
   lista = filterImoveis(lista, filters);
   lista = sortImoveis(lista);
-  lista = calcularValorMedioBairroPorAreaTotal(lista);
   return lista;
 };
 
@@ -396,31 +398,4 @@ export const retrieImoveisSiteByParams = async (site: Site, params = undefined, 
     // Explicitly returning empty array
     return [];
   }
-}
-
-export function calcularValorMedioBairroPorAreaTotal(imoveis: Imoveis[]): Imoveis[] {
-  const stats = new Map<string, { sum: number; count: number }>();
-
-  // First pass: Calculate sums and counts
-  for (const imovel of imoveis) {
-    if (imovel.areaTotal > 0 && imovel.endereco) {
-      const key = `${imovel.endereco}|${imovel.areaTotal}`;
-      const stat = stats.get(key) || { sum: 0, count: 0 };
-      stat.sum += imovel.valor;
-      stat.count += 1;
-      stats.set(key, stat);
-    }
-  }
-
-  // Second pass: Assign averages
-  return imoveis.map(imovel => {
-    let valorMedio = 0;
-    if (imovel.areaTotal > 0 && imovel.endereco) {
-      const key = `${imovel.endereco}|${imovel.areaTotal}`;
-      // A primeira passada registrou esta chave (mesma condição), com count >= 1.
-      const stat = stats.get(key);
-      valorMedio = stat.sum / stat.count;
-    }
-    return { ...imovel, valorMedioBairroPorAreaTotal: valorMedio };
-  });
 }

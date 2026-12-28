@@ -13,7 +13,7 @@ export interface Imoveis {
   vagas: number,
   precoPorMetro: number,
   entrada: number,
-  valorMedioBairroPorAreaTotal?: number; // Novo atributo
+  abaixoDaMedia?: boolean, // R$/m² 10% ou mais abaixo da mediana do bairro (src/below-average.ts)
   tipo?: 'venda' | 'aluguel' | 'ambos', // Finalidade: comprar, alugar ou ambos
   codigo?: string, // Referencia do anuncio no site de origem
   tipoImovel?: string, // casa, apartamento, terreno, comercial, rural...

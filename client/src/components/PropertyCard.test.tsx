@@ -30,7 +30,6 @@ describe('PropertyCard', () => {
     vagas: 2,
     precoPorMetro: 1500,
     entrada: 0,
-    valorMedioBairroPorAreaTotal: 200000,
     tipo: 'venda' as const,
     link: 'https://ex.com/prop'
   };
@@ -174,10 +173,13 @@ describe('PropertyCard', () => {
       window.URL = originalURL;
   });
 
-  it('handles isBelowAverage rendering correctly', () => {
-      const belowAverageImovel = { ...mockImovel, valorMedioBairroPorAreaTotal: 300000, areaTotal: 100, precoPorMetro: 1000 };
-      render(<PropertyCard imovel={belowAverageImovel} isFavorite={false} onToggleFavorite={vi.fn()} />);
+  it('shows the below average badge only when the API marks the listing', () => {
+      const props = { isFavorite: false, onToggleFavorite: vi.fn() };
+      const { rerender } = render(<PropertyCard imovel={{ ...mockImovel, abaixoDaMedia: true }} {...props} />);
       expect(screen.getByText('Abaixo da Média')).toBeInTheDocument();
+
+      rerender(<PropertyCard imovel={{ ...mockImovel, abaixoDaMedia: false }} {...props} />);
+      expect(screen.queryByText('Abaixo da Média')).not.toBeInTheDocument();
   });
 
   it('renders aluguel specifics', () => {
@@ -204,41 +206,6 @@ describe('PropertyCard', () => {
      fireEvent.click(shareBtn);
 
      Object.defineProperty(navigator, 'share', { value: originalNavigatorShare, configurable: true });
-  });
-
-
-  it('handles isBelowAverage false correctly when valorMedio is missing', () => {
-      const imovel = { ...mockImovel, valorMedioBairroPorAreaTotal: 0 };
-      render(<PropertyCard imovel={imovel as unknown as any} isFavorite={false} onToggleFavorite={vi.fn()} />);
-      expect(screen.queryByText('Abaixo da Média')).not.toBeInTheDocument();
-  });
-
-  it('handles isBelowAverage false correctly when precoPorMetro is higher', () => {
-      const imovel = { ...mockImovel, valorMedioBairroPorAreaTotal: 1000, areaTotal: 10, precoPorMetro: 2000 };
-      render(<PropertyCard imovel={imovel} isFavorite={false} onToggleFavorite={vi.fn()} />);
-      expect(screen.queryByText('Abaixo da Média')).not.toBeInTheDocument();
-  });
-
-  it('handles isBelowAverage true and false when areaTotal is zero or missing', () => {
-      const imovel = { ...mockImovel, valorMedioBairroPorAreaTotal: 300000, areaTotal: 0, precoPorMetro: 1000 };
-      render(<PropertyCard imovel={imovel as unknown as any} isFavorite={false} onToggleFavorite={vi.fn()} />);
-  });
-
-  it('handles isBelowAverage logic entirely gracefully with undefined', () => {
-      const imovel = { ...mockImovel, valorMedioBairroPorAreaTotal: undefined, precoPorMetro: 0 };
-      render(<PropertyCard imovel={imovel as unknown as any} isFavorite={false} onToggleFavorite={vi.fn()} />);
-  });
-
-  it('hits all branches of isBelowAverage', () => {
-      // Branch where both are truthy
-      const i1 = { ...mockImovel, valorMedioBairroPorAreaTotal: 300000, areaTotal: 100, precoPorMetro: 1000 };
-      render(<PropertyCard imovel={i1} isFavorite={false} onToggleFavorite={vi.fn()} />);
-
-      // Branch where the first is missing but the second must be evaluated? Actually short-circuit happens.
-      // We already covered undefined, 0, and normal positive cases.
-      // We can also cover when the division evaluates to something different.
-      const i2 = { ...mockImovel, valorMedioBairroPorAreaTotal: 100000, areaTotal: 100, precoPorMetro: 1000 };
-      render(<PropertyCard imovel={i2} isFavorite={false} onToggleFavorite={vi.fn()} />);
   });
 
   it('hides card controls only on devices that can hover, so touch users can reach them', () => {

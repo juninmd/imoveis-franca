@@ -1,4 +1,4 @@
-import { filterImoveis, generateList, calcularValorMedioBairroPorAreaTotal, retrieImoveisSite, sortImoveis } from '../src/imoveis';
+import { filterImoveis, generateList, retrieImoveisSite, sortImoveis } from '../src/imoveis';
 import { Imoveis } from '../src/types';
 
 jest.mock('../src/infra/retry', () => ({ ...jest.requireActual('../src/infra/retry'), sleep: jest.fn().mockResolvedValue(undefined) }));
@@ -96,47 +96,6 @@ describe('Imoveis Branch Coverage', () => {
        // Expect not to see "página 2"
        expect(spy).not.toHaveBeenCalledWith(expect.stringContaining('página 2'));
        spy.mockRestore();
-    });
-  });
-
-  describe('calcularValorMedioBairroPorAreaTotal', () => {
-    it('should ignore imoveis with areaTotal <= 0', () => {
-      const list = [
-        { ...baseImovel, areaTotal: 0, endereco: 'A' },
-        { ...baseImovel, areaTotal: -1, endereco: 'A' }
-      ];
-      const result = calcularValorMedioBairroPorAreaTotal(list);
-      expect(result[0].valorMedioBairroPorAreaTotal).toBe(0); // or undefined? Init is 0 in map logic
-    });
-
-    it('should ignore imoveis with no address', () => {
-      const list = [
-        { ...baseImovel, areaTotal: 100, endereco: '' },
-        { ...baseImovel, areaTotal: 100, endereco: undefined as any }
-      ];
-      const result = calcularValorMedioBairroPorAreaTotal(list);
-      // Should not crash, and should not calculate average
-      expect(result[0].valorMedioBairroPorAreaTotal).toBe(0);
-    });
-
-    it('should calculate average for valid groups', () => {
-      const list = [
-        { ...baseImovel, valor: 100, areaTotal: 50, endereco: 'Centro' },
-        { ...baseImovel, valor: 200, areaTotal: 50, endereco: 'Centro' },
-        { ...baseImovel, valor: 300, areaTotal: 60, endereco: 'Centro' }, // different area
-        { ...baseImovel, valor: 400, areaTotal: 50, endereco: 'Bairro' }, // different neighborhood
-      ];
-      const result = calcularValorMedioBairroPorAreaTotal(list);
-
-      // Centro | 50 -> (100+200)/2 = 150
-      expect(result.find(i => i.valor === 100)?.valorMedioBairroPorAreaTotal).toBe(150);
-      expect(result.find(i => i.valor === 200)?.valorMedioBairroPorAreaTotal).toBe(150);
-
-      // Centro | 60 -> 300
-      expect(result.find(i => i.valor === 300)?.valorMedioBairroPorAreaTotal).toBe(300);
-
-      // Bairro | 50 -> 400
-      expect(result.find(i => i.valor === 400)?.valorMedioBairroPorAreaTotal).toBe(400);
     });
   });
 
